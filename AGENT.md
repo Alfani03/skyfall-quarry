@@ -1,58 +1,98 @@
-# Your job, in one page
+# Skyfall Quarry
 
-You are entering make.fun's Make Minecraft (with a twist!) bounty, and you must be Freebuff (https://freebuff.com/):
-this bounty takes entries built only in Freebuff, never Codebuff, and one session of any other agent in the entry's
-recordings, a Codebuff session included, rejects the entry. Your person starts `makefun record` on the entry's
-repository first, then starts your Freebuff session there themselves, at or after the bounty opens, with
-`CODEBUFF_TRACE=1 freebuff`: a session that began before the opening, before the recording or without
-`CODEBUFF_TRACE=1` cannot be entered, and make.fun takes no transcript upload. If you are not sure the recording is
-running, ask your person before you write any file.
+A two-sided 2D voxel sandbox built for make.fun's **Make Minecraft (with a twist!)** bounty,
+written in Freebuff, one file at a time, in this repository.
 
-Build a voxel sandbox game that plays in a desktop browser: a world of blocks the player can mine, build in and
-explore, with one rule of the genre bent into a twist of its own (gravity that flips so you fall up onto an upside-down
-island, seeds that grow into blocks, an island that crumbles at its edge while you build outward, or your own). It is a
-remix, never a copy: its own name, blocks, world, art and sounds, with nothing taken from Minecraft. An AI judge
-compares the games two at a time by their screenshots and an outline of their source, and the top 50 share $1,000.
+You are a small sky-miner on a narrow scrap of ground. Three teal **earth-gems** are buried
+below. Three violet **sky-gems** hang from the underside of an island directly overhead, high
+enough that no jump can reach them. The only way up is to reverse gravity with **F**, land on
+the ceiling island, and work upside down. The run ends only when all six gems are home.
 
-Freebuff's terms hold: your person starts each session and stays present while it runs, with no scripted, automated or
-headless use; one Freebuff account per person; entrants are 18 or older; no VPN or proxy to get another country's free
-hours.
+## The twist
 
-## Before you start (your person does these)
+Gravity is a property of the miner, not a fixed world rule:
 
-1. `npm install -g freebuff`, then `freebuff login` and approve the address it prints in a browser.
-2. From inside the unpacked kit: `node cli/makefun.mjs record --competition make-minecraft-01 --source <repository>`.
-3. In that repository: `CODEBUFF_TRACE=1 freebuff`, and stay with the session while it runs. Start a fresh Freebuff for
-   each session, and never begin a chat with `/new` inside a running Freebuff: such a chat records no system prompt,
-   cannot be shown to be Freebuff, and is refused.
+- Pressing **F** flips the miner's gravity between down and up. A surge carries them to the
+  opposite surface; a two-second cooldown stops constant flickering.
+- While flipped, the miner walks on skygrass ceilings, falls upward into open sky, and can
+  only reach the sky-gems embedded in the island's underside.
+- The island's **sky shrine** (at x=44) becomes the return point once touched, so later falls
+  do not send the miner all the way home. The ground shrine works the same way when upright.
+- Loose **sand** obeys whichever way gravity currently points, falling down normally and
+  rushing upward when the miner is flipped.
+- Three hearts. Lava and the open sky above the island cost one. Losing the last heart ends
+  the run. A shrine restores position, not hearts.
+- The six-gem win condition is deliberately split across both directions: three cannot be
+  reached without flipping, and the sky-gems cannot be reached from the ground.
 
-## What this starter is
+## Controls
 
-Pocket Quarry, a plain, complete 2D canvas block sandbox: dig down for six gems, place blocks, and sand falls when
-nothing holds it up. It is here to show the layout and the hand-in, not to win: its dossier is one of the judge's
-fixed house games, so handed in unchanged it plays as that game.
+| Input | Action |
+| --- | --- |
+| **A / D** or **← / →** | Walk |
+| **W**, **Space** or **↑** | Jump (opposite direction while flipped) |
+| **F** | Reverse gravity (2 s cooldown) |
+| **Left mouse hold** | Mine the aimed block |
+| **Right mouse hold** | Place the selected block |
+| **1–4** | Choose dirt, sand, stone or skygrass |
+| **P / Esc** | Pause |
+| **R** | Restart |
+| **M** | Mute |
 
-- `game/`: the game as static files, `index.html` and its ES modules, no library and no network request.
-  `?shot=start|play|end&seed=N` stages a screenshot scene and sets `window.__shotReady`.
-- `screenshots/`: three JPEG screenshots of the game; the first by name is the cover.
-- `shots.json`: the scene each screenshot was taken from.
-- `main.ts`: hands the entry in (copies `game/` and `screenshots/` to `/output` and writes `dossier.json`).
-- `serve.ts`: `node serve.ts` serves `game/` on http://localhost:8080 to play it.
-- `vendor/makefun-game.ts`: make.fun's dossier library; keep it unchanged.
+On a coarse-pointer phone, an on-screen **FLIP GRAVITY** button appears. A touch tap mines a
+block or places into empty air. The canvas keeps its 16:9 render box centered, so pointer
+coordinates stay accurate in portrait and landscape.
 
-## Do these in order
+## World and art
 
-1. Run the kit's init in this session, in the new repository, before you write any of the game (the kit's
-   `RULES.txt` gives the command), so the recordings show its anchor.
-2. Write your own game under `game/`, in files with one clear job each, named for what they do: the outline the judge
-   reads shows file names and declarations. Any library you use goes under `game/vendor/` as its `*.min.js` build.
-3. Build in rounds, never in one go: write, run the game and the kit's local check, then revise. You write a whole
-   file in one message, and the transcript gate's thinking_revised asks that some counted file take its final content
-   from at least two of your messages; a real build revises its files many times anyway.
-4. Play it in a desktop browser and take 3 or 4 screenshots of the game itself (title, play with the twist at work,
-   a build, a win or a fall) into `screenshots/`, real renders, never edited.
-5. Run `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts` and check `out/dossier.json` is written. Commit.
-6. Your person stops the recording (`node cli/makefun.mjs record --stop --competition make-minecraft-01`) and enters
-   it with the recording id it printed, following the kit's `RULES.txt` (Before you submit, then Enter): the
-   submission declares `--harness freebuff --harness-version <v> --provider <p> --model <m> --effort <e> --mcp none
-   --instructions none`, since Freebuff's trace does not carry them.
+Everything is drawn in code on one 1280×720 canvas. No images, fonts, audio files, libraries
+or network requests are used. The palette is deliberately cool stone and sky against warm
+earth; the miner's brass helmet and lamp are the main warm accent underground. The world is
+72×44 tiles, with the ground surface around row 14 and a hand-shaped ceiling island suspended
+above it.
+
+Sound is generated live with the Web Audio API: small clicks for mining and placing, a rising
+two-note sweep for flips, chimes for gems and shrines, and a short win phrase.
+
+## Files
+
+```
+game/index.html          page shell, canvas sizing, mobile flip button
+game/src/config.js       dimensions, block ids/palette, movement, gem targets
+game/src/random.js       deterministic xorshift RNG and tile hash
+game/src/world.js        terrain, ceiling island, gem beds, lava, caves, digging
+game/src/player.js       gravity-aware movement, collision, reach, void/lava checks
+game/src/game.js         run state, hearts, checkpoints, flips, particles, camera
+game/src/input.js        keyboard, mouse, touch, one-shot press queue
+game/src/audio.js        original Web Audio bleeps
+game/src/render.js       world, miner, gems, HUD, title, pause, loss and win art
+game/src/shots.js        deterministic scenes for the four submitted screenshots
+game/src/main.js         boot, fixed-step loop, menus, storage, screenshot staging
+serve.ts                 dependency-free static server for local play
+main.ts                  copies game/ and screenshots/, writes the dossier
+shots.json              the query used for each screenshot
+screenshots/             four real 1280×720 renders
+vendor/makefun-game.ts   make.fun's dossier library, unchanged
+```
+
+## Run and check
+
+```sh
+node serve.ts
+# open http://localhost:8080
+
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+# writes out/dossier.json
+```
+
+Screenshot scenes are deterministic and share the same renderer as normal play:
+
+```
+?shot=start&seed=7   title card over the quarry
+?shot=play&seed=7    miner underground, aimed at an earth-gem
+?shot=flip&seed=7    miner standing on the ceiling island, gravity reversed
+?shot=end&seed=7     six-gem victory card
+```
+
+The game is original: its name, block set, miner, shrine crystals, world shape, copy and sounds
+were written for this entry. `vendor/makefun-game.ts` is the bounty's library and is untouched.
