@@ -2,15 +2,103 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pocket Quarry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="Skyfall Quarry — a two-sided 2D voxel sandbox. Mine three earth-gems below, flip gravity with F, and mine three sky-gems from the island ceiling.">
+<title>Skyfall Quarry — mine down, flip up</title>
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; touch-action: none; }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #050812;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #game {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    display: block;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    transform: translate(-50%, -50%);
+    touch-action: none;
+    cursor: crosshair;
+    outline: none;
+    background: #050812;
+  }
+  #flip-button {
+    display: none;
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(22px, env(safe-area-inset-bottom));
+    width: 82px;
+    height: 82px;
+    padding: 0;
+    border: 1px solid rgba(213, 186, 255, 0.7);
+    border-radius: 50%;
+    color: #f8f2ff;
+    background:
+      radial-gradient(circle at 36% 28%, rgba(226, 204, 255, 0.32), transparent 46%),
+      linear-gradient(145deg, #6f4fc2, #2c2758 72%);
+    box-shadow:
+      0 0 0 7px rgba(112, 80, 184, 0.16),
+      0 10px 26px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    font: 800 16px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: 0.02em;
+    text-align: center;
+    touch-action: manipulation;
+    cursor: pointer;
+    z-index: 10;
+  }
+  #flip-button span {
+    display: block;
+    margin-top: 5px;
+    color: rgba(245, 232, 255, 0.68);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+  #flip-button:active {
+    transform: scale(0.94);
+    background:
+      radial-gradient(circle at 36% 28%, rgba(226, 204, 255, 0.4), transparent 46%),
+      linear-gradient(145deg, #8566dc, #3a326e 72%);
+  }
+  #flip-button:focus-visible {
+    outline: 2px solid #8ff1df;
+    outline-offset: 4px;
+  }
+  @media (pointer: coarse) {
+    #flip-button { display: block; }
+  }
+  @media (max-height: 520px) {
+    #flip-button { width: 68px; height: 68px; font-size: 14px; }
+  }
+  noscript {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #f5f0dd;
+    background: #050812;
+  }
 </style>
 </head>
 <body>
-<canvas id="game" aria-label="Pocket Quarry: dig through the block ground, place blocks and bring up six gems"></canvas>
+<canvas id="game" width="1280" height="720" tabindex="0" aria-label="Skyfall Quarry. Mine earth-gems below ground, press F to reverse gravity, then mine the sky-gems hanging from the island ceiling. Bring home all six to win."></canvas>
+<button id="flip-button" type="button" aria-label="Reverse gravity">FLIP<span>GRAVITY</span></button>
+<noscript>Skyfall Quarry needs JavaScript enabled.</noscript>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>
